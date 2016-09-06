@@ -4,7 +4,7 @@ Probably when using `Fetch` you'll need to apply some defaults. You can do it wi
 // src/Fetch.js
 
 import React, { Component } from 'react'
-import SmalldotsFetch from 'smalldots/fetch'
+import SmalldotsFetch from 'smalldots/lib/fetch'
 
 const UNAUTHORIZED = 401
 const INTERNAL_SERVER_ERROR = 500
