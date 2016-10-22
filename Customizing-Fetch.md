@@ -10,27 +10,11 @@ const UNAUTHORIZED = 401
 const INTERNAL_SERVER_ERROR = 500
 
 export default class Fetch extends Component {
-  static propTypes = {
-    ...SmalldotsFetch.propTypes,
-    // SmalldotsFetch.propTypes.url is required by default
-    // so we'll make it optional
-    url: PropTypes.string,
-    path: PropTypes.string
-  }
-
-  getUrl() {
-    if (!this.props.url && !this.props.path) {
-      throw new Error('Either url or path is required')
-    }
-    if (this.props.path) {
-      return `${process.env.API_URL}/${this.props.path}`
-    }
-    return this.props.url
-  }
+  getUrl = () => process.env.REACT_APP_API_URL + this.props.url
 
   handleError = error => {
     if (error.status === UNAUTHORIZED) {
-      // sendNotification and logout could be Redux actions
+      // sendNotification and logout (you could use Redux actions)
       sendNotification('danger', 'Session expired, please login again')
       logout()
     }
