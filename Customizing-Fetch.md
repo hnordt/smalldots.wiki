@@ -37,6 +37,4 @@ class Fetch extends Component {
     )
   }
 }
-
-// Now you can import Fetch from src/Fetch.js and use it :)
 ```
