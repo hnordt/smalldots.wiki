@@ -9,7 +9,7 @@ import SmalldotsFetch from 'smalldots/lib/Fetch'
 const UNAUTHORIZED = 401
 const INTERNAL_SERVER_ERROR = 500
 
-export default class Fetch extends Component {
+class Fetch extends Component {
   getUrl = () => process.env.REACT_APP_API_URL + this.props.url
 
   handleError = error => {
