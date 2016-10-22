@@ -1,4 +1,4 @@
-Probably when using `Fetch` you'll need to apply some defaults. You can do it with basic React composition:
+When using `Fetch` you'll need to set the base URL, and for some apps configure authorization. You can do it with React composition:
 
 ```js
 // src/Fetch.js
@@ -11,6 +11,11 @@ const INTERNAL_SERVER_ERROR = 500
 
 class Fetch extends Component {
   getUrl = () => process.env.REACT_APP_API_URL + this.props.url
+
+  getHeaders = () => ({
+    ...this.props.headers,
+    Authorization: localStorage.token ? `Bearer ${localStorage.token}` : null
+  })
 
   handleError = error => {
     if (error.status === UNAUTHORIZED) {
@@ -32,6 +37,7 @@ class Fetch extends Component {
       <SmalldotsFetch
         {...this.props}
         url={this.getUrl()}
+        headers={this.getHeaders()}
         onError={this.handleError}
       />
     )
