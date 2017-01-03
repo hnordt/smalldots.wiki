@@ -27,6 +27,8 @@ class Fetch extends Component {
       const { method, url } = this.props
       Rollbar.error('Something bad happened', { method, url })
     }
+    // As we've provided our own error handling method to onError
+    // If we want to still support onError callback, we need to call it again
     if (this.props.onError) {
       this.props.onError(error)
     }
