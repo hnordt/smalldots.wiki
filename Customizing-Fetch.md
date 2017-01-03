@@ -19,7 +19,7 @@ class Fetch extends Component {
 
   handleError = error => {
     if (error.status === UNAUTHORIZED) {
-      // sendNotification and logout (you could use Redux actions)
+      // sendNotification and logout (you can use Redux actions if you want)
       sendNotification('danger', 'Session expired, please login again')
       logout()
     }
