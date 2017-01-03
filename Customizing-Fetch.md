@@ -1,4 +1,4 @@
-When using `Fetch` you'll need to set the base URL, and for some apps configure authorization. You can do it with React composition:
+When using `Fetch` you'll need to set the base URL, and for some apps configure authorization and/or add custom error handling. You can do it with React composition:
 
 ```js
 // src/Fetch.js
